@@ -1,0 +1,113 @@
+.game-hud {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+}
+
+.hud-section {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 12px 18px;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 120px;
+}
+
+.hud-label {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hud-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.speed-section .hud-value {
+  color: #4CAF50;
+}
+
+.lap-section .hud-value {
+  color: #2196F3;
+}
+
+.time-section .hud-value {
+  color: #FF9800;
+}
+
+.game-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.game-message {
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  padding: 30px 60px;
+  border-radius: 12px;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.drift-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1500;
+  pointer-events: none;
+  animation: driftPulse 0.5s ease-in-out infinite;
+}
+
+.drift-text {
+  font-size: 48px;
+  font-weight: bold;
+  color: #ff4444;
+  text-shadow: 
+    0 0 10px #ff4444,
+    0 0 20px #ff4444,
+    0 0 30px #ff4444,
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+@keyframes driftPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
